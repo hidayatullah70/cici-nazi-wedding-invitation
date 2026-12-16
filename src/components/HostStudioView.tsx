@@ -28,7 +28,7 @@ import {
   GuestRsvp,
   InvitationConfig,
 } from '../types/invitation';
-import { compressImageFileToDataUrl } from '../lib/dateUtils';
+import { compressImageFileToDataUrl, formatFullIndonesianDate } from '../lib/dateUtils';
 import {
   createWeddingSpreadsheet,
   listAppSpreadsheets,
@@ -83,6 +83,17 @@ const STUDIO_TABS: { id: StudioTab; label: string }[] = [
   { id: 'editor', label: 'Edit Template' },
   { id: 'share', label: 'Link Tamu' },
 ];
+
+function formatNameForMessage(value: string): string {
+  const trimmed = value.trim();
+  if (!trimmed) return '';
+  if (trimmed === trimmed.toUpperCase()) {
+    return trimmed
+      .toLowerCase()
+      .replace(/(^|[\s&/-])([a-z])/g, (_, sep: string, ch: string) => `${sep}${ch.toUpperCase()}`);
+  }
+  return trimmed;
+}
 
 function GoogleGIcon() {
   return (
@@ -161,7 +172,7 @@ export const HostStudioView: React.FC<HostStudioViewProps> = ({
 
   // Share guest links state
   const [guestNamesInput, setGuestNamesInput] = useState(
-    'Bapak & Ibu Santoso\nRina Kusuma\nRizky & Partner'
+    'Bapak/Ibu/Saudara/i\nBapak & Ibu Santoso\nRina Kusuma\nRizky & Partner'
   );
   const [copiedGuestKey, setCopiedGuestKey] = useState<string | null>(null);
 
@@ -1606,7 +1617,54 @@ export const HostStudioView: React.FC<HostStudioViewProps> = ({
                 <div className="space-y-3">
                   {guestList.map((name, idx) => {
                     const personalUrl = `${baseShareUrl}?to=${encodeURIComponent(name)}`;
-                    const waText = `Assalamu'alaikum Wr. Wb.\n\nKepada Yth. ${name},\n\nDengan memohon rahmat & ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri pernikahan kami:\n*${draft.brideFullName} & ${draft.groomFullName}*\n\nTanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara melalui pesan ini.\n\nBuka undangan digital khusus untuk Anda melalui tautan berikut:\n${personalUrl}\n\nMerupakan kehormatan bagi kami apabila berkenan hadir & memberikan doa restu. Terima kasih.`;
+                    const formattedDate = formatFullIndonesianDate(draft.weddingDateISO);
+                    const brideDisplay = formatNameForMessage(draft.brideFullName);
+                    const groomDisplay = formatNameForMessage(draft.groomFullName);
+                    const coupleDisplay = formatNameForMessage(draft.coupleShortTitle);
+                    const brideParentsLine = `${draft.brideOrderLabel.replace(/\bDari\b/g, 'dari')} ${draft.brideParents.replace(/\bBapak\b/g, 'Bpk.')}`;
+                    const groomParentsLine = `${draft.groomOrderLabel.replace(/\bDari\b/g, 'dari')} ${draft.groomParents.replace(/\bBapak\b/g, 'Bpk.')}`;
+                    const akadTimeDisplay =
+                      draft.akadTime === DEFAULT_INVITATION_CONFIG.akadTime
+                        ? '08.00 – 10.30 WIB'
+                        : draft.akadTime.replace(/^Pukul\s+/i, '').replace(/\s*-\s*/g, ' – ');
+                    const resepsiTimeDisplay =
+                      draft.resepsiTime === DEFAULT_INVITATION_CONFIG.resepsiTime
+                        ? '11.00 – 15.00 WIB'
+                        : draft.resepsiTime.replace(/^Pukul\s+/i, '').replace(/\s*-\s*/g, ' – ');
+                    const venueLine =
+                      draft.venueTitle === DEFAULT_INVITATION_CONFIG.venueTitle &&
+                      draft.venueAddress === DEFAULT_INVITATION_CONFIG.venueAddress
+                        ? 'Kediaman Mempelai Wanita - Poris Plawad Tangerang'
+                        : `${draft.venueTitle.replace(/^Di\s+/i, '')} - ${draft.venueAddress}`;
+
+                    const waText = [
+                      'Kepada Yth.',
+                      `*${name}*`,
+                      '',
+                      "Assalamu'alaikum Warahmatullahi Wabarakatuh.",
+                      'Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada acara pernikahan kami:',
+                      '',
+                      `*${brideDisplay}*`,
+                      brideParentsLine,
+                      '&',
+                      `*${groomDisplay}*`,
+                      groomParentsLine,
+                      '',
+                      `• *Akad Nikah*: ${formattedDate} (${akadTimeDisplay})`,
+                      `  ${venueLine}`,
+                      `• *Resepsi*: ${formattedDate} (${resepsiTimeDisplay})`,
+                      `  ${venueLine}`,
+                      '',
+                      'Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara melalui pesan ini.',
+                      'Buka undangan digital khusus untuk Anda melalui tautan berikut:',
+                      personalUrl,
+                      '',
+                      'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.',
+                      '',
+                      "Wassalamu'alaikum Warahmatullahi Wabarakatuh.",
+                      'Kami yang berbahagia,',
+                      `*${coupleDisplay}*`,
+                    ].join('\n');
                     const waHref = `https://wa.me/?text=${encodeURIComponent(waText)}`;
                     const linkKey = `link-${idx}`;
                     const msgKey = `msg-${idx}`;

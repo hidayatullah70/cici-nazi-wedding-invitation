@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+:root {
+  --bg-paper: #FFFDF7;
+  --surface-card: #FAF3E8;
+  --surface-blush: #F8E9E4;
+  --ink-primary: #3A1212;
+  --ink-muted: #6E4742;
+  --accent-maroon: #9B1C1C;
+  --accent-maroon-dark: #6D1414;
+  --accent-mocha: #B59279;
+  --accent-mocha-soft: #CFAF97;
+  --border-sketch: #D9C3B0;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+  }
+
+  body {
+    font-family: 'Mali', 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+}
+
+.font-doodle {
+  font-family: 'Fredoka', cursive, sans-serif;
+}
+
+.font-hand {
+  font-family: 'Mali', cursive, sans-serif;
+}
+
+.font-studio {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* Hand-lettered outlined doodle title effect matching reference screenshots */
+.doodle-title {
+  font-family: 'Fredoka', cursive, sans-serif;
+  color: #A41E1E;
+  -webkit-text-stroke: 1.5px #4A1010;
+  paint-order: stroke fill;
+  text-shadow: 0 1.5px 0 #4A1010;
+  letter-spacing: 0.04em;
+  text-wrap: balance;
+}
+
+.doodle-title-sm {
+  font-family: 'Fredoka', cursive, sans-serif;
+  color: #A41E1E;
+  -webkit-text-stroke: 1.1px #4A1010;
+  paint-order: stroke fill;
+  text-shadow: 0 1px 0 #4A1010;
+  letter-spacing: 0.03em;
+}
+
+/* Subtle paper grain backdrop for the editorial desktop canvas */
+.paper-texture {
+  background-color: #FFFDF7;
+  background-image: radial-gradient(rgba(181, 146, 121, 0.12) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Postage stamp perforated edge frame */
+.stamp-frame {
+  background: #FFFDF7;
+  padding: 8px;
+  border: 1.75px solid #4A1818;
+  box-shadow: 0 4px 14px rgba(58, 18, 18, 0.07);
+  position: relative;
+}
+
+/* Official-style Google Sign-In button */
+.gsi-material-button {
+  background-color: #FFFFFF;
+  border: 1px solid #747775;
+  border-radius: 9999px;
+  color: #1F1F1F;
+  cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  height: 44px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background-color 180ms ease, box-shadow 180ms ease, transform 150ms ease;
+}
+
+.gsi-material-button:hover:not(:disabled) {
+  background-color: #F8FAFD;
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.25);
+}
+
+.gsi-material-button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.gsi-material-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Gentle floating & heartbeat keyframes */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(2deg);
+  }
+}
+
+@keyframes eqBounce {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+.animate-eq-1 {
+  animation: eqBounce 0.7s ease-in-out infinite;
+}
+.animate-eq-2 {
+  animation: eqBounce 0.9s ease-in-out 0.15s infinite;
+}
+.animate-eq-3 {
+  animation: eqBounce 0.6s ease-in-out 0.3s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-eq-1,
+  .animate-eq-2,
+  .animate-eq-3 {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

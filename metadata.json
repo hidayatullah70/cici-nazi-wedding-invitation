@@ -1,0 +1,6 @@
+{
+  "name": "Nazi & Cici — Undangan Pernikahan Digital",
+  "description": "Undangan pernikahan digital interaktif bergaya ilustrasi Gen-Z untuk Nazi Rinaldi & Cici Prihartini (29 Mei 2027) dengan musik latar, transfer hadiah & QRIS, RSVP ucapan real-time, editor template, dan sinkronisasi Google Sheets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

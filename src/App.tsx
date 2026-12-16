@@ -417,7 +417,7 @@ function WeddingAppContent() {
             </aside>
 
             {/* Right / Main Interactive Illustrated Wedding Invitation Column */}
-            <main className="lg:col-span-7 xl:col-span-7 flex justify-center lg:pt-16 lg:pb-24">
+            <main className="lg:col-span-7 xl:col-span-7 flex justify-center lg:pt-8 lg:pb-24">
               <div className="w-full max-w-[460px] bg-[#FFFDF7] lg:rounded-[36px] lg:border-[2px] lg:border-[#E6D5C5] lg:shadow-[0_18px_50px_rgba(58,18,18,0.09)] overflow-hidden">
                 <WeddingInvitationView
                   config={config}

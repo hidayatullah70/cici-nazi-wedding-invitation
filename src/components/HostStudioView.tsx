@@ -78,6 +78,12 @@ const ATTENDANCE_LABELS: Record<AttendanceStatus, string> = {
   ragu: 'Masih Ragu',
 };
 
+const STUDIO_TABS: { id: StudioTab; label: string }[] = [
+  { id: 'rsvp', label: 'RSVP & Sheets' },
+  { id: 'editor', label: 'Edit Template' },
+  { id: 'share', label: 'Link Tamu' },
+];
+
 function GoogleGIcon() {
   return (
     <svg
@@ -419,9 +425,9 @@ export const HostStudioView: React.FC<HostStudioViewProps> = ({
 
   return (
     <div className="min-h-screen bg-[#FFFDF7] text-[#3A1212] font-studio">
-      {/* Clean 3-Zone Top Bar */}
+      {/* Clean Responsive Top Bar */}
       <header className="sticky top-0 z-30 bg-[#FFFDF7]/95 backdrop-blur-md border-b border-[#E6D5C5]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3 md:gap-6">
           <button
             type="button"
             onClick={onBackToInvitation}
@@ -431,19 +437,17 @@ export const HostStudioView: React.FC<HostStudioViewProps> = ({
             <span>Host Studio</span>
           </button>
 
-          <nav className="flex items-center gap-1 sm:gap-2 overflow-x-auto">
-            {(
-              [
-                { id: 'rsvp', label: 'RSVP & Sheets' },
-                { id: 'editor', label: 'Edit Template' },
-                { id: 'share', label: 'Link Tamu' },
-              ] as { id: StudioTab; label: string }[]
-            ).map((tab) => (
+          {/* Desktop / Tablet Inline Tabs */}
+          <nav
+            aria-label="Navigasi Host Studio"
+            className="hidden md:flex items-center gap-1.5"
+          >
+            {STUDIO_TABS.map((tab) => (
               <button
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`min-h-[40px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`min-h-[40px] px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   activeTab === tab.id
                     ? 'bg-[#7F1D1D] text-white'
                     : 'text-[#6E4742] hover:bg-[#FAF3E8] hover:text-[#3A1212]'
@@ -459,7 +463,7 @@ export const HostStudioView: React.FC<HostStudioViewProps> = ({
               type="button"
               onClick={onLockHostStudio}
               title="Kunci kembali akses PIN Tuan Rumah"
-              className="min-h-[40px] px-3 py-2 rounded-lg border border-[#D9C3B0] bg-[#FAF3E8] hover:bg-[#F2E5D5] text-xs font-semibold text-[#4A1414] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+              className="min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-3 py-2 rounded-lg border border-[#D9C3B0] bg-[#FAF3E8] hover:bg-[#F2E5D5] text-xs font-semibold text-[#4A1414] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Lock className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Kunci</span>
@@ -467,12 +471,35 @@ export const HostStudioView: React.FC<HostStudioViewProps> = ({
             <button
               type="button"
               onClick={onBackToInvitation}
-              className="min-h-[40px] px-4 py-2 rounded-lg border border-[#D9C3B0] bg-white hover:bg-[#FAF3E8] text-xs font-semibold text-[#3A1212] whitespace-nowrap shrink-0 cursor-pointer"
+              className="min-h-[38px] sm:min-h-[40px] px-3 sm:px-4 py-2 rounded-lg border border-[#D9C3B0] bg-white hover:bg-[#FAF3E8] text-xs font-semibold text-[#3A1212] whitespace-nowrap shrink-0 cursor-pointer"
             >
               Lihat Undangan
             </button>
           </div>
         </div>
+
+        {/* Mobile Full-Width 3-Tab Switcher (All 3 Tabs Clearly Visible & Tappable) */}
+        <nav
+          aria-label="Navigasi Host Studio Mobile"
+          className="md:hidden border-t border-[#EFE5D8] px-3 py-2 bg-[#FFFDF7]"
+        >
+          <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#FAF3E8] border border-[#E6D5C5]">
+            {STUDIO_TABS.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={`min-h-[40px] px-2 py-2 rounded-lg text-[11px] sm:text-xs font-semibold transition-colors text-center leading-tight whitespace-nowrap cursor-pointer ${
+                  activeTab === tab.id
+                    ? 'bg-[#7F1D1D] text-white shadow-xs'
+                    : 'text-[#6E4742] hover:text-[#3A1212]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </nav>
       </header>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
@@ -660,14 +687,14 @@ export const HostStudioView: React.FC<HostStudioViewProps> = ({
                       >
                         Atau Hubungkan ID Google Sheet yang Sudah Ada
                       </label>
-                      <div className="flex gap-2">
+                      <div className="flex flex-col sm:flex-row gap-2">
                         <input
                           id="manual-sheet-id"
                           type="text"
                           value={manualSheetId}
                           onChange={(e) => setManualSheetId(e.target.value)}
                           placeholder="Tempel Spreadsheet ID dari URL..."
-                          className="flex-1 min-h-[40px] px-3 rounded-lg border border-[#D9C3B0] text-xs text-[#3A1212] focus:outline-none focus:border-[#9B1C1C]"
+                          className="flex-1 min-w-0 min-h-[40px] px-3 rounded-lg border border-[#D9C3B0] text-xs text-[#3A1212] focus:outline-none focus:border-[#9B1C1C]"
                         />
                         <button
                           type="button"

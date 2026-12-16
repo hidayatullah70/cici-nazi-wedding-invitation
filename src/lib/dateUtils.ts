@@ -152,7 +152,7 @@ export function downloadIcsFile(params: {
   const ics = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//NaziCiciWedding//ID',
+    'PRODID:-//CiciNaziWedding//ID',
     'BEGIN:VEVENT',
     `DTSTART:${y}${m}${d}T010000Z`,
     `DTEND:${y}${m}${d}T080000Z`,
@@ -166,7 +166,7 @@ export function downloadIcsFile(params: {
   const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
   const link = document.createElement('a');
   link.href = URL.createObjectURL(blob);
-  link.download = `undangan-nazi-cici-${y}${m}${d}.ics`;
+  link.download = `undangan-cici-nazi-${y}${m}${d}.ics`;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

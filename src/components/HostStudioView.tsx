@@ -10,6 +10,7 @@ import {
   Heart,
   Image as ImageIcon,
   Link2,
+  Lock,
   LogOut,
   Music,
   Plus,
@@ -57,6 +58,7 @@ interface HostStudioViewProps {
   onResetMusic: () => void;
   onToggleMusic: () => void;
   onBackToInvitation: () => void;
+  onLockHostStudio: () => void;
 }
 
 type StudioTab = 'editor' | 'rsvp' | 'share';
@@ -126,6 +128,7 @@ export const HostStudioView: React.FC<HostStudioViewProps> = ({
   onResetMusic,
   onToggleMusic,
   onBackToInvitation,
+  onLockHostStudio,
 }) => {
   const [activeTab, setActiveTab] = useState<StudioTab>('rsvp');
   const [editorSection, setEditorSection] = useState<EditorSection>('couple');
@@ -451,7 +454,16 @@ export const HostStudioView: React.FC<HostStudioViewProps> = ({
             ))}
           </nav>
 
-          <div className="shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={onLockHostStudio}
+              title="Kunci kembali akses PIN Tuan Rumah"
+              className="min-h-[40px] px-3 py-2 rounded-lg border border-[#D9C3B0] bg-[#FAF3E8] hover:bg-[#F2E5D5] text-xs font-semibold text-[#4A1414] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Lock className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Kunci</span>
+            </button>
             <button
               type="button"
               onClick={onBackToInvitation}
@@ -877,7 +889,7 @@ export const HostStudioView: React.FC<HostStudioViewProps> = ({
                       onClick={() => {
                         setDraft(DEFAULT_INVITATION_CONFIG);
                         onLocalDraftChange(DEFAULT_INVITATION_CONFIG);
-                        showStatus('success', 'Draft dikembalikan ke template default Nazi & Cici.');
+                        showStatus('success', 'Draft dikembalikan ke template default Cici & Nazi.');
                       }}
                       className="min-h-[40px] px-3 rounded-xl border border-[#D9C3B0] hover:bg-[#FAF3E8] text-xs font-semibold text-[#6E4742] inline-flex items-center gap-1.5 cursor-pointer"
                     >
@@ -970,42 +982,6 @@ export const HostStudioView: React.FC<HostStudioViewProps> = ({
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#F3EAE0]">
                         <div className="space-y-3">
                           <h3 className="text-xs font-bold text-[#9B1C1C] uppercase tracking-wide">
-                            Mempelai Pria
-                          </h3>
-                          <input
-                            type="text"
-                            maxLength={100}
-                            value={draft.groomFullName}
-                            onChange={(e) =>
-                              updateDraft({ groomFullName: e.target.value })
-                            }
-                            placeholder="Nama lengkap mempelai pria"
-                            className="w-full min-h-[42px] px-3 rounded-xl border border-[#D9C3B0] text-sm"
-                          />
-                          <input
-                            type="text"
-                            maxLength={80}
-                            value={draft.groomOrderLabel}
-                            onChange={(e) =>
-                              updateDraft({ groomOrderLabel: e.target.value })
-                            }
-                            placeholder="Putera Dari"
-                            className="w-full min-h-[42px] px-3 rounded-xl border border-[#D9C3B0] text-sm"
-                          />
-                          <input
-                            type="text"
-                            maxLength={140}
-                            value={draft.groomParents}
-                            onChange={(e) =>
-                              updateDraft({ groomParents: e.target.value })
-                            }
-                            placeholder="Nama kedua orang tua"
-                            className="w-full min-h-[42px] px-3 rounded-xl border border-[#D9C3B0] text-sm"
-                          />
-                        </div>
-
-                        <div className="space-y-3">
-                          <h3 className="text-xs font-bold text-[#9B1C1C] uppercase tracking-wide">
                             Mempelai Wanita
                           </h3>
                           <input
@@ -1034,6 +1010,42 @@ export const HostStudioView: React.FC<HostStudioViewProps> = ({
                             value={draft.brideParents}
                             onChange={(e) =>
                               updateDraft({ brideParents: e.target.value })
+                            }
+                            placeholder="Nama kedua orang tua"
+                            className="w-full min-h-[42px] px-3 rounded-xl border border-[#D9C3B0] text-sm"
+                          />
+                        </div>
+
+                        <div className="space-y-3">
+                          <h3 className="text-xs font-bold text-[#9B1C1C] uppercase tracking-wide">
+                            Mempelai Pria
+                          </h3>
+                          <input
+                            type="text"
+                            maxLength={100}
+                            value={draft.groomFullName}
+                            onChange={(e) =>
+                              updateDraft({ groomFullName: e.target.value })
+                            }
+                            placeholder="Nama lengkap mempelai pria"
+                            className="w-full min-h-[42px] px-3 rounded-xl border border-[#D9C3B0] text-sm"
+                          />
+                          <input
+                            type="text"
+                            maxLength={80}
+                            value={draft.groomOrderLabel}
+                            onChange={(e) =>
+                              updateDraft({ groomOrderLabel: e.target.value })
+                            }
+                            placeholder="Putera Dari"
+                            className="w-full min-h-[42px] px-3 rounded-xl border border-[#D9C3B0] text-sm"
+                          />
+                          <input
+                            type="text"
+                            maxLength={140}
+                            value={draft.groomParents}
+                            onChange={(e) =>
+                              updateDraft({ groomParents: e.target.value })
                             }
                             placeholder="Nama kedua orang tua"
                             className="w-full min-h-[42px] px-3 rounded-xl border border-[#D9C3B0] text-sm"
@@ -1347,7 +1359,7 @@ export const HostStudioView: React.FC<HostStudioViewProps> = ({
                           maxLength={120}
                           value={draft.qrisLabel}
                           onChange={(e) => updateDraft({ qrisLabel: e.target.value })}
-                          placeholder="Label QRIS (mis. QRIS BCA Nazi & Cici)"
+                          placeholder="Label QRIS (mis. QRIS BCA Cici & Nazi)"
                           className="w-full min-h-[40px] px-3 rounded-xl border border-[#D9C3B0] text-sm"
                         />
                         <div className="flex flex-wrap items-center gap-3">
@@ -1567,7 +1579,7 @@ export const HostStudioView: React.FC<HostStudioViewProps> = ({
                 <div className="space-y-3">
                   {guestList.map((name, idx) => {
                     const personalUrl = `${baseShareUrl}?to=${encodeURIComponent(name)}`;
-                    const waText = `Assalamu'alaikum Wr. Wb.\n\nKepada Yth. ${name},\n\nDengan memohon rahmat & ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri pernikahan kami:\n*${draft.groomFullName} & ${draft.brideFullName}*\n\nBuka undangan digital:\n${personalUrl}\n\nMerupakan kehormatan bagi kami apabila berkenan hadir & memberikan doa restu. Terima kasih.`;
+                    const waText = `Assalamu'alaikum Wr. Wb.\n\nKepada Yth. ${name},\n\nDengan memohon rahmat & ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri pernikahan kami:\n*${draft.brideFullName} & ${draft.groomFullName}*\n\nBuka undangan digital:\n${personalUrl}\n\nMerupakan kehormatan bagi kami apabila berkenan hadir & memberikan doa restu. Terima kasih.`;
                     const waHref = `https://wa.me/?text=${encodeURIComponent(waText)}`;
                     const linkKey = `link-${idx}`;
                     const msgKey = `msg-${idx}`;

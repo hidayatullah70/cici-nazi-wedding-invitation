@@ -33,12 +33,20 @@ import { formatFullIndonesianDate, getCountdownParts } from './lib/dateUtils';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { WeddingInvitationView } from './components/WeddingInvitationView';
 import { HostStudioView } from './components/HostStudioView';
+import { HostPinModal } from './components/HostPinModal';
+
+const HOST_PIN_SESSION_KEY = 'nazi_cici_host_pin_unlocked';
 
 function WeddingAppContent() {
   const [config, setConfig] = useState<InvitationConfig>(DEFAULT_INVITATION_CONFIG);
   const [rsvps, setRsvps] = useState<GuestRsvp[]>([]);
   const [mode, setMode] = useState<'invitation' | 'studio'>('invitation');
   const [isOpened, setIsOpened] = useState(false);
+  const [isHostUnlocked, setIsHostUnlocked] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return window.sessionStorage.getItem(HOST_PIN_SESSION_KEY) === '1';
+  });
+  const [showPinModal, setShowPinModal] = useState(false);
 
   // Audio / MP4 playback state (uses the attached MP4 directly!)
   const mediaRef = useRef<HTMLVideoElement | null>(null);
@@ -219,6 +227,31 @@ function WeddingAppContent() {
     setAuthNotice('Sesi Google Sheets berakhir. Silakan masuk kembali dengan Google.');
   };
 
+  const handleRequestHostStudio = () => {
+    if (isHostUnlocked) {
+      setMode('studio');
+    } else {
+      setShowPinModal(true);
+    }
+  };
+
+  const handleHostPinSuccess = () => {
+    if (typeof window !== 'undefined') {
+      window.sessionStorage.setItem(HOST_PIN_SESSION_KEY, '1');
+    }
+    setIsHostUnlocked(true);
+    setShowPinModal(false);
+    setMode('studio');
+  };
+
+  const handleLockHostStudio = () => {
+    if (typeof window !== 'undefined') {
+      window.sessionStorage.removeItem(HOST_PIN_SESSION_KEY);
+    }
+    setIsHostUnlocked(false);
+    setMode('invitation');
+  };
+
   const handleSubmitRsvp = async (data: {
     guestName: string;
     attendance: AttendanceStatus;
@@ -267,6 +300,7 @@ function WeddingAppContent() {
           onResetMusic={handleResetMusic}
           onToggleMusic={handleToggleMusic}
           onBackToInvitation={() => setMode('invitation')}
+          onLockHostStudio={handleLockHostStudio}
         />
       ) : (
         <div className="min-h-screen paper-texture">
@@ -287,7 +321,7 @@ function WeddingAppContent() {
 
             <button
               type="button"
-              onClick={() => setMode('studio')}
+              onClick={handleRequestHostStudio}
               aria-label="Buka Host Studio untuk edit template dan Google Sheets"
               className="pointer-events-auto w-11 h-11 rounded-full bg-[#FFFDF7]/90 backdrop-blur-sm border border-[#D9C3B0] text-[#4A1414] shadow-sm flex items-center justify-center active:scale-95 transition-transform cursor-pointer"
             >
@@ -391,7 +425,7 @@ function WeddingAppContent() {
                 <div className="flex items-center justify-between gap-3">
                   <button
                     type="button"
-                    onClick={() => setMode('studio')}
+                    onClick={handleRequestHostStudio}
                     className="flex-1 min-h-[46px] px-5 py-2.5 rounded-xl bg-[#7F1D1D] hover:bg-[#5E1414] text-white font-studio text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
                     <SlidersHorizontal className="w-4 h-4" />
@@ -415,13 +449,19 @@ function WeddingAppContent() {
                   onRestartMusic={handleRestartMusic}
                   onSkipMusic={handleSkipMusic}
                   onSubmitRsvp={handleSubmitRsvp}
-                  onOpenHostStudio={() => setMode('studio')}
+                  onOpenHostStudio={handleRequestHostStudio}
                 />
               </div>
             </main>
           </div>
         </div>
       )}
+
+      <HostPinModal
+        isOpen={showPinModal}
+        onClose={() => setShowPinModal(false)}
+        onSuccess={handleHostPinSuccess}
+      />
     </>
   );
 }

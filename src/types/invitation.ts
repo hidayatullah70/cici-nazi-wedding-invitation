@@ -67,7 +67,7 @@ export const DEFAULT_MEDIA_ASSETS = {
 };
 
 export const DEFAULT_INVITATION_CONFIG: InvitationConfig = {
-  coupleShortTitle: 'NAZI & CICI',
+  coupleShortTitle: 'CICI & NAZI',
   coverKicker: 'YOU ARE INVITED',
   coverHeadline: 'AKHIRNYA KAMI MENIKAH.',
   weddingDateISO: '2027-05-29',
@@ -106,18 +106,18 @@ export const DEFAULT_INVITATION_CONFIG: InvitationConfig = {
     {
       id: 'acc-1',
       bankName: 'BCA',
-      accountNumber: '7120483910',
-      accountHolder: 'Nazi Rinaldi',
+      accountNumber: '7120856241',
+      accountHolder: 'Cici Prihartini',
     },
     {
       id: 'acc-2',
       bankName: 'BCA',
-      accountNumber: '7120856241',
-      accountHolder: 'Cici Prihartini',
+      accountNumber: '7120483910',
+      accountHolder: 'Nazi Rinaldi',
     },
   ],
-  qrisLabel: 'QRIS Tanda Kasih — Nazi & Cici',
-  qrisPayload: 'NAZI-RINALDI-CICI-PRIHARTINI-WEDDING-GIFT-20270529',
+  qrisLabel: 'QRIS Tanda Kasih — Cici & Nazi',
+  qrisPayload: 'CICI-PRIHARTINI-NAZI-RINALDI-WEDDING-GIFT-20270529',
   qrisImageUrl: '',
   groomPhotoUrl: '',
   bridePhotoUrl: '',

@@ -200,7 +200,7 @@ export const WeddingInvitationView: React.FC<WeddingInvitationViewProps> = ({
   const googleCalHref = buildGoogleCalendarLink({
     title: `Pernikahan ${config.coupleShortTitle}`,
     isoDate: config.weddingDateISO,
-    details: `Akad Nikah (${config.akadTime}) & Resepsi (${config.resepsiTime}) — ${config.groomFullName} & ${config.brideFullName}`,
+    details: `Akad Nikah (${config.akadTime}) & Resepsi (${config.resepsiTime}) — ${config.brideFullName} & ${config.groomFullName}`,
     location: `${config.venueTitle}, ${config.venueAddress}`,
   });
 
@@ -417,14 +417,14 @@ export const WeddingInvitationView: React.FC<WeddingInvitationViewProps> = ({
       </section>
 
       {/* ==================================================================== */}
-      {/* SECTION 3: GROOM & BRIDE                                             */}
+      {/* SECTION 3: BRIDE & GROOM                                             */}
       {/* ==================================================================== */}
       <section
         id="mempelai"
         className="py-12 px-5 flex flex-col items-center text-center relative"
       >
         <CurvedText
-          text="GROOM & BRIDE"
+          text="BRIDE & GROOM"
           width={300}
           height={54}
           curveDepth={18}
@@ -459,24 +459,8 @@ export const WeddingInvitationView: React.FC<WeddingInvitationViewProps> = ({
             />
           </svg>
 
-          {/* Groom stamp */}
+          {/* Bride stamp (first) */}
           <div className="w-[45%] -rotate-6 transition-transform duration-200 hover:rotate-0">
-            <div className="stamp-frame rounded-sm">
-              <div className="aspect-[4/4.5] overflow-hidden bg-[#FDF2EE] border border-[#4A1818]/30">
-                <img
-                  src={groomImage}
-                  alt={config.groomFullName}
-                  referrerPolicy="no-referrer"
-                  className={`w-full h-full object-cover ${
-                    config.groomPhotoUrl ? '' : 'mix-blend-multiply'
-                  }`}
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Bride stamp */}
-          <div className="w-[45%] rotate-6 transition-transform duration-200 hover:rotate-0">
             <div className="stamp-frame rounded-sm">
               <div className="aspect-[4/4.5] overflow-hidden bg-[#FDF2EE] border border-[#4A1818]/30">
                 <img
@@ -485,6 +469,22 @@ export const WeddingInvitationView: React.FC<WeddingInvitationViewProps> = ({
                   referrerPolicy="no-referrer"
                   className={`w-full h-full object-cover ${
                     config.bridePhotoUrl ? '' : 'mix-blend-multiply'
+                  }`}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Groom stamp (second) */}
+          <div className="w-[45%] rotate-6 transition-transform duration-200 hover:rotate-0">
+            <div className="stamp-frame rounded-sm">
+              <div className="aspect-[4/4.5] overflow-hidden bg-[#FDF2EE] border border-[#4A1818]/30">
+                <img
+                  src={groomImage}
+                  alt={config.groomFullName}
+                  referrerPolicy="no-referrer"
+                  className={`w-full h-full object-cover ${
+                    config.groomPhotoUrl ? '' : 'mix-blend-multiply'
                   }`}
                 />
               </div>
@@ -500,18 +500,6 @@ export const WeddingInvitationView: React.FC<WeddingInvitationViewProps> = ({
 
           <div className="rounded-[34px] border-[3.5px] border-[#8E1C1C] bg-[#FFFDF7] px-6 pt-14 pb-10 shadow-[0_8px_24px_rgba(142,28,28,0.08)]">
             <h2 className="doodle-title-sm text-[26px] uppercase">
-              {config.groomFullName}
-            </h2>
-            <p className="mt-2 text-[15px] font-semibold text-[#4A1414]">
-              {config.groomOrderLabel}
-            </p>
-            <p className="text-[15px] font-semibold text-[#4A1414] leading-relaxed">
-              {config.groomParents}
-            </p>
-
-            <PinHeartDivider className="my-7" />
-
-            <h2 className="doodle-title-sm text-[26px] uppercase">
               {config.brideFullName}
             </h2>
             <p className="mt-2 text-[15px] font-semibold text-[#4A1414]">
@@ -519,6 +507,18 @@ export const WeddingInvitationView: React.FC<WeddingInvitationViewProps> = ({
             </p>
             <p className="text-[15px] font-semibold text-[#4A1414] leading-relaxed">
               {config.brideParents}
+            </p>
+
+            <PinHeartDivider className="my-7" />
+
+            <h2 className="doodle-title-sm text-[26px] uppercase">
+              {config.groomFullName}
+            </h2>
+            <p className="mt-2 text-[15px] font-semibold text-[#4A1414]">
+              {config.groomOrderLabel}
+            </p>
+            <p className="text-[15px] font-semibold text-[#4A1414] leading-relaxed">
+              {config.groomParents}
             </p>
           </div>
         </div>
@@ -1138,7 +1138,7 @@ export const WeddingInvitationView: React.FC<WeddingInvitationViewProps> = ({
                 required
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Tuliskan doa terbaik untuk Nazi & Cici..."
+                placeholder="Tuliskan doa terbaik untuk Cici & Nazi..."
                 className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D9C3B0] text-sm text-[#3A1212] focus:outline-none focus:border-[#9B1C1C] resize-none"
               />
             </div>
@@ -1397,7 +1397,7 @@ export const WeddingInvitationView: React.FC<WeddingInvitationViewProps> = ({
               Arahkan kamera aplikasi pembayaran / m-Banking Anda untuk memindai barcode ini.
             </p>
             <p className="mt-1 text-xs font-semibold text-[#4A1414]">
-              {config.groomFullName} &amp; {config.brideFullName}
+              {config.brideFullName} &amp; {config.groomFullName}
             </p>
 
             <button

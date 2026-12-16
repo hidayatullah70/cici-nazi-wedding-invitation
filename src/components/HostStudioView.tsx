@@ -1606,7 +1606,7 @@ export const HostStudioView: React.FC<HostStudioViewProps> = ({
                 <div className="space-y-3">
                   {guestList.map((name, idx) => {
                     const personalUrl = `${baseShareUrl}?to=${encodeURIComponent(name)}`;
-                    const waText = `Assalamu'alaikum Wr. Wb.\n\nKepada Yth. ${name},\n\nDengan memohon rahmat & ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri pernikahan kami:\n*${draft.brideFullName} & ${draft.groomFullName}*\n\nBuka undangan digital:\n${personalUrl}\n\nMerupakan kehormatan bagi kami apabila berkenan hadir & memberikan doa restu. Terima kasih.`;
+                    const waText = `Assalamu'alaikum Wr. Wb.\n\nKepada Yth. ${name},\n\nDengan memohon rahmat & ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri pernikahan kami:\n*${draft.brideFullName} & ${draft.groomFullName}*\n\nTanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara melalui pesan ini.\n\nBuka undangan digital khusus untuk Anda melalui tautan berikut:\n${personalUrl}\n\nMerupakan kehormatan bagi kami apabila berkenan hadir & memberikan doa restu. Terima kasih.`;
                     const waHref = `https://wa.me/?text=${encodeURIComponent(waText)}`;
                     const linkKey = `link-${idx}`;
                     const msgKey = `msg-${idx}`;

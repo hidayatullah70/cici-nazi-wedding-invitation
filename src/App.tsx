@@ -1,12 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { User } from 'firebase/auth';
 import {
-  MoreHorizontal,
   Pause,
   Play,
   SlidersHorizontal,
-  Volume2,
-  VolumeX,
 } from 'lucide-react';
 import {
   clearWorkspaceAccessToken,
@@ -34,6 +31,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { WeddingInvitationView } from './components/WeddingInvitationView';
 import { HostStudioView } from './components/HostStudioView';
 import { HostPinModal } from './components/HostPinModal';
+import { FloatingNavigation } from './components/FloatingNavigation';
 
 const HOST_PIN_SESSION_KEY = 'nazi_cici_host_pin_unlocked';
 
@@ -42,6 +40,7 @@ function WeddingAppContent() {
   const [rsvps, setRsvps] = useState<GuestRsvp[]>([]);
   const [mode, setMode] = useState<'invitation' | 'studio'>('invitation');
   const [isOpened, setIsOpened] = useState(false);
+  const [rsvpTrigger, setRsvpTrigger] = useState(0);
   const [isHostUnlocked, setIsHostUnlocked] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     return window.sessionStorage.getItem(HOST_PIN_SESSION_KEY) === '1';
@@ -149,16 +148,6 @@ function WeddingAppContent() {
     }
   };
 
-  const handleToggleMute = () => {
-    const el = mediaRef.current;
-    if (!el) return;
-    if (el.paused) {
-      startMusicPlayback();
-      return;
-    }
-    setIsMuted((prev) => !prev);
-  };
-
   const handleRestartMusic = () => {
     const el = mediaRef.current;
     if (!el) return;
@@ -252,6 +241,14 @@ function WeddingAppContent() {
     setMode('invitation');
   };
 
+  const handleOpenRsvpFromBar = () => {
+    setRsvpTrigger((n) => n + 1);
+    const el = document.getElementById('rsvp');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   const handleSubmitRsvp = async (data: {
     guestName: string;
     attendance: AttendanceStatus;
@@ -304,30 +301,14 @@ function WeddingAppContent() {
         />
       ) : (
         <div className="min-h-screen paper-texture">
-          {/* Mobile / Universal Minimal Floating Top Controls (matches top-left speaker & top-right ... in screenshots) */}
-          <div className="fixed top-3 left-3 right-3 z-40 flex items-center justify-between pointer-events-none lg:hidden">
-            <button
-              type="button"
-              onClick={handleToggleMute}
-              aria-label={isPlaying && !isMuted ? 'Bisukan musik' : 'Putar musik'}
-              className="pointer-events-auto w-11 h-11 rounded-full bg-[#FFFDF7]/90 backdrop-blur-sm border border-[#D9C3B0] text-[#4A1414] shadow-sm flex items-center justify-center active:scale-95 transition-transform cursor-pointer"
-            >
-              {isPlaying && !isMuted ? (
-                <Volume2 className="w-5 h-5" />
-              ) : (
-                <VolumeX className="w-5 h-5" />
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={handleRequestHostStudio}
-              aria-label="Buka Host Studio untuk edit template dan Google Sheets"
-              className="pointer-events-auto w-11 h-11 rounded-full bg-[#FFFDF7]/90 backdrop-blur-sm border border-[#D9C3B0] text-[#4A1414] shadow-sm flex items-center justify-center active:scale-95 transition-transform cursor-pointer"
-            >
-              <MoreHorizontal className="w-5 h-5" />
-            </button>
-          </div>
+          {/* Floating Pill Navbar (Top) + Ergonomic Bottom Tab Bar (Music Left · Tabs · Reservasi Right) */}
+          <FloatingNavigation
+            isOpened={isOpened}
+            isPlaying={isPlaying && !isMuted}
+            onToggleMusic={handleToggleMusic}
+            onOpenRsvp={handleOpenRsvpFromBar}
+            onOpenHostStudio={handleRequestHostStudio}
+          />
 
           {/* Responsive Editorial Stage: Full 1440px 2-Column on Desktop, Full-Bleed 9:16 on Mobile */}
           <div className="max-w-[1380px] mx-auto lg:grid lg:grid-cols-12 lg:gap-10 lg:px-10">
@@ -436,7 +417,7 @@ function WeddingAppContent() {
             </aside>
 
             {/* Right / Main Interactive Illustrated Wedding Invitation Column */}
-            <main className="lg:col-span-7 xl:col-span-7 flex justify-center lg:py-8">
+            <main className="lg:col-span-7 xl:col-span-7 flex justify-center lg:pt-16 lg:pb-24">
               <div className="w-full max-w-[460px] bg-[#FFFDF7] lg:rounded-[36px] lg:border-[2px] lg:border-[#E6D5C5] lg:shadow-[0_18px_50px_rgba(58,18,18,0.09)] overflow-hidden">
                 <WeddingInvitationView
                   config={config}
@@ -450,6 +431,7 @@ function WeddingAppContent() {
                   onSkipMusic={handleSkipMusic}
                   onSubmitRsvp={handleSubmitRsvp}
                   onOpenHostStudio={handleRequestHostStudio}
+                  rsvpTrigger={rsvpTrigger}
                 />
               </div>
             </main>

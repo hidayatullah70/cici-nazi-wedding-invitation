@@ -60,6 +60,7 @@ interface WeddingInvitationViewProps {
     message: string;
   }) => Promise<void>;
   onOpenHostStudio: () => void;
+  rsvpTrigger?: number;
   isPreviewMode?: boolean;
 }
 
@@ -83,6 +84,7 @@ export const WeddingInvitationView: React.FC<WeddingInvitationViewProps> = ({
   onSkipMusic,
   onSubmitRsvp,
   onOpenHostStudio,
+  rsvpTrigger = 0,
   isPreviewMode = false,
 }) => {
   const [likedMusic, setLikedMusic] = useState(false);
@@ -90,6 +92,12 @@ export const WeddingInvitationView: React.FC<WeddingInvitationViewProps> = ({
   const [showQrisModal, setShowQrisModal] = useState(false);
   const [showLocationModal, setShowLocationModal] = useState(false);
   const [showRsvpForm, setShowRsvpForm] = useState(false);
+
+  useEffect(() => {
+    if (rsvpTrigger > 0) {
+      setShowRsvpForm(true);
+    }
+  }, [rsvpTrigger]);
 
   // RSVP form state
   const [guestName, setGuestName] = useState(guestToName || '');
@@ -1239,7 +1247,7 @@ export const WeddingInvitationView: React.FC<WeddingInvitationViewProps> = ({
       {/* ==================================================================== */}
       <section
         id="penutup"
-        className="pt-10 pb-16 px-5 flex flex-col items-center text-center relative"
+        className="pt-10 pb-28 px-5 flex flex-col items-center text-center relative"
       >
         <h2 className="doodle-title-sm text-[23px] sm:text-[26px] uppercase tracking-wide">
           {config.closingHeadline}
@@ -1265,7 +1273,7 @@ export const WeddingInvitationView: React.FC<WeddingInvitationViewProps> = ({
           {config.coupleShortTitle}
         </p>
 
-        <div className="mt-10 pt-6 border-t border-dashed border-[#D9C3B0] w-full max-w-[300px] flex flex-col items-center gap-2">
+        <footer className="mt-10 pt-6 border-t border-dashed border-[#D9C3B0] w-full max-w-[320px] flex flex-col items-center gap-3">
           <button
             type="button"
             onClick={onOpenHostStudio}
@@ -1273,7 +1281,19 @@ export const WeddingInvitationView: React.FC<WeddingInvitationViewProps> = ({
           >
             Kelola Template &amp; Sinkronisasi Google Sheets (Tuan Rumah)
           </button>
-        </div>
+          <p className="text-[11px] font-studio text-[#8D6E63]">
+            Copyright 2026{' '}
+            <a
+              href="https://bionora.my.id"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#6E4742] hover:text-[#9B1C1C] underline decoration-transparent hover:decoration-[#9B1C1C] underline-offset-4 transition-colors"
+            >
+              BionoraDev
+            </a>{' '}
+            - All Rights Reserved
+          </p>
+        </footer>
       </section>
 
       {/* ==================================================================== */}

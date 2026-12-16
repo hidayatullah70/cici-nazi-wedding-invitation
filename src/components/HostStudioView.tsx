@@ -1644,6 +1644,21 @@ export const HostStudioView: React.FC<HostStudioViewProps> = ({
         )}
       </main>
 
+      <footer className="max-w-7xl mx-auto px-4 sm:px-6 pb-8 pt-4 text-center">
+        <p className="text-xs text-[#8D6E63]">
+          Copyright 2026{' '}
+          <a
+            href="https://bionora.my.id"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[#6E4742] hover:text-[#9B1C1C] underline decoration-transparent hover:decoration-[#9B1C1C] underline-offset-4 transition-colors"
+          >
+            BionoraDev
+          </a>{' '}
+          - All Rights Reserved
+        </p>
+      </footer>
+
       {/* ==================================================================== */}
       {/* EXPLICIT USER CONFIRMATION DIALOG (MANDATORY FOR WORKSPACE WRITES)   */}
       {/* ==================================================================== */}
